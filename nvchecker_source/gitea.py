@@ -24,6 +24,7 @@ async def get_version(
   use_max_tag = conf.get('use_max_tag', False)
   use_latest_release = conf.get('use_latest_release', False)
   include_prereleases = conf.get('include_prereleases', False)
+  sha_version = conf.get('sha_version', False)
   if use_max_tag and use_latest_release:
       raise GetVersionError('You cannot specify both use_max_tag and use_latest_release')
 
@@ -67,7 +68,7 @@ async def get_version(
     ]
   else:
     return RichResult(
-      version = data[0]['commit']['committer']['date'],
+      version = data[0]['sha'] if sha_version else data[0]['commit']['committer']['date'],
       revision = data[0]['sha'],
       url = data[0]['html_url'],
     )
