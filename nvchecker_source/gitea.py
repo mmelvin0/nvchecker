@@ -52,7 +52,7 @@ async def get_version(
   if use_max_tag:
     return [
       RichResult(
-        version = tag['name'],
+        version = tag['commit']['sha'] if sha_version else tag['name'],
         revision = tag['id'],
         url = f'https://{host}/{conf["gitea"]}/releases/tag/{tag["name"]}',
       ) for tag in data
@@ -60,7 +60,7 @@ async def get_version(
   elif use_latest_release:
     return [
       RichResult(
-        version = release['tag_name'],
+        version = release['target_commitish'] if sha_version else release['tag_name'],
         gitref=f"refs/tags/{data[0]['tag_name']}",
         revision = release['target_commitish'],
         url = f'https://{host}/{conf["gitea"]}/releases/tag/{release["tag_name"]}',
